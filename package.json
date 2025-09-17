@@ -1,0 +1,49 @@
+{
+  "name": "foam-columns",
+  "displayName": "Foam Columns",
+  "description": "Render Markdown todos in columns inside VS Code.",
+  "version": "0.0.1",
+  "publisher": "foam-labs",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onCommand:foamColumns.openColumnsView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "foamColumns.openColumnsView",
+        "title": "Open Columns View",
+        "category": "Foam Columns"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint . --ext ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check",
+    "test": "echo \"No tests yet\""
+  },
+  "devDependencies": {
+    "@types/node": "^18.18.6",
+    "@types/vscode": "^1.84.0",
+    "@typescript-eslint/eslint-plugin": "^6.10.0",
+    "@typescript-eslint/parser": "^6.10.0",
+    "eslint": "^8.53.0",
+    "eslint-config-prettier": "^9.0.0",
+    "prettier": "^3.0.3",
+    "tslib": "^2.6.2",
+    "typescript": "5.3.3",
+    "vsce": "^2.15.0"
+  }
+}

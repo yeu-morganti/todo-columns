@@ -6,12 +6,12 @@ This document contains **ready‑to‑paste GitHub issues** covering milestones 
 
 ## Label & Estimation Conventions
 
-* **Labels (suggested):**
+- **Labels (suggested):**
+  - `type:feature`, `type:infra`, `type:ux`, `type:test`, `type:perf`, `type:docs`, `type:diagnostics`
+  - `area:parser`, `area:resolver`, `area:webview`, `area:editor`, `area:compactor`, `area:diagnostics`, `area:perf`, `area:release`
+  - `priority:high`, `priority:medium`, `priority:low`
 
-  * `type:feature`, `type:infra`, `type:ux`, `type:test`, `type:perf`, `type:docs`, `type:diagnostics`
-  * `area:parser`, `area:resolver`, `area:webview`, `area:editor`, `area:compactor`, `area:diagnostics`, `area:perf`, `area:release`
-  * `priority:high`, `priority:medium`, `priority:low`
-* **Estimates:** Fibonacci points (1, 2, 3, 5, 8). 1 ≈ tiny, 8 ≈ complex feature.
+- **Estimates:** Fibonacci points (1, 2, 3, 5, 8). 1 ≈ tiny, 8 ≈ complex feature.
 
 ---
 
@@ -28,15 +28,15 @@ Track the agreed product charter, functional requirements (FR), non-functional r
 
 **Acceptance Criteria**
 
-* [ ] Charter, FR, NFR, UX sections exist in the repo under `/docs/requirements.md`.
-* [ ] Requirements reflect precedence rules (inline > heading > YAML > indent) and section scope.
-* [ ] Pointers compactor policy is documented.
-* [ ] Editing model (single WorkspaceEdit per action) is documented.
+- [ ] Charter, FR, NFR, UX sections exist in the repo under `/docs/requirements.md`.
+- [ ] Requirements reflect precedence rules (inline > heading > YAML > indent) and section scope.
+- [ ] Pointers compactor policy is documented.
+- [ ] Editing model (single WorkspaceEdit per action) is documented.
 
 **Tasks**
 
-* [ ] Create `/docs/requirements.md` from the current plan.
-* [ ] Add link from README.
+- [ ] Create `/docs/requirements.md` from the current plan.
+- [ ] Add link from README.
 
 ---
 
@@ -53,14 +53,14 @@ Initialize a VS Code extension with activation on Markdown workspaces, a base co
 
 **Acceptance Criteria**
 
-* [ ] Extension activates on Markdown files.
-* [ ] Command "Open Columns View" opens a placeholder webview.
-* [ ] TS strict mode, linting, formatting enforced.
+- [x] Extension activates on Markdown files.
+- [x] Command "Open Columns View" opens a placeholder webview.
+- [x] TS strict mode, linting, formatting enforced.
 
 **Tasks**
 
-* [ ] Bootstrap extension with yo code or manual scaffold.
-* [ ] Configure ESLint, Prettier, TS strict.
+- [x] Bootstrap extension with yo code or manual scaffold.
+- [x] Configure ESLint, Prettier, TS strict.
 
 ---
 
@@ -75,13 +75,13 @@ Set up a React + Vite webview app with message bridge to extension host.
 
 **Acceptance Criteria**
 
-* [ ] Webview receives initial state from extension and renders it.
-* [ ] Webview can send a ping message and receive a pong.
+- [ ] Webview receives initial state from extension and renders it.
+- [ ] Webview can send a ping message and receive a pong.
 
 **Tasks**
 
-* [ ] Create Vite React app, integrate with VS Code webview APIs.
-* [ ] Establish typed message contract.
+- [ ] Create Vite React app, integrate with VS Code webview APIs.
+- [ ] Establish typed message contract.
 
 ---
 
@@ -96,14 +96,14 @@ Set up GitHub Actions to build, run tests, and package the extension.
 
 **Acceptance Criteria**
 
-* [ ] CI builds extension and webview on push/PR.
-* [ ] Unit tests run.
-* [ ] vsce packaging job produces an artifact.
+- [ ] CI builds extension and webview on push/PR.
+- [ ] Unit tests run.
+- [ ] vsce packaging job produces an artifact.
 
 **Tasks**
 
-* [ ] GH Actions workflow files.
-* [ ] Cache node\_modules, artifact upload.
+- [ ] GH Actions workflow files.
+- [ ] Cache node_modules, artifact upload.
 
 ---
 
@@ -120,13 +120,13 @@ Implement a streaming Markdown scanner that identifies task list items and skips
 
 **Acceptance Criteria**
 
-* [ ] Scanner correctly ignores code fences, blockquotes, and tables.
-* [ ] Detects `- [ ]` / `- [x]` with bullet variants `- * + 1.`.
+- [ ] Scanner correctly ignores code fences, blockquotes, and tables.
+- [ ] Detects `- [ ]` / `- [x]` with bullet variants `- * + 1.`.
 
 **Tasks**
 
-* [ ] Tokenizer with state for fences/quotes/tables.
-* [ ] Unit tests with tricky fixtures (CRLF, unicode).
+- [ ] Tokenizer with state for fences/quotes/tables.
+- [ ] Unit tests with tricky fixtures (CRLF, unicode).
 
 ---
 
@@ -141,13 +141,13 @@ Parse `^id` anchors on tasks and provide a generator that ensures uniqueness; au
 
 **Acceptance Criteria**
 
-* [ ] Existing `^id` parsed and exposed.
-* [ ] New `^id` generation avoids collisions (dedupe strategy).
+- [ ] Existing `^id` parsed and exposed.
+- [ ] New `^id` generation avoids collisions (dedupe strategy).
 
 **Tasks**
 
-* [ ] Add `^id` regex + sanitizer.
-* [ ] Dedupe with suffixing policy.
+- [ ] Add `^id` regex + sanitizer.
+- [ ] Dedupe with suffixing policy.
 
 ---
 
@@ -162,14 +162,14 @@ Parse parent references from inline comments, visible inline markers, heading-le
 
 **Acceptance Criteria**
 
-* [ ] Supports `<!-- parent: [[File#^id|Heading]] -->` and `[[parent:: [[File#...]] ]]`.
-* [ ] Extracts heading boundaries and associates section pointers with sections.
-* [ ] Parses YAML `parent:` when present.
+- [ ] Supports `<!-- parent: [[File#^id|Heading]] -->` and `[[parent:: [[File#...]] ]]`.
+- [ ] Extracts heading boundaries and associates section pointers with sections.
+- [ ] Parses YAML `parent:` when present.
 
 **Tasks**
 
-* [ ] Implement pointer parsers and normalizer.
-* [ ] Tests for malformed pointers and tolerance.
+- [ ] Implement pointer parsers and normalizer.
+- [ ] Tests for malformed pointers and tolerance.
 
 ---
 
@@ -184,13 +184,13 @@ Build a heading tree per file and compute section boundaries for section-scoped 
 
 **Acceptance Criteria**
 
-* [ ] Sections computed for all heading levels.
-* [ ] API to query nearest ancestor heading for any line.
+- [ ] Sections computed for all heading levels.
+- [ ] API to query nearest ancestor heading for any line.
 
 **Tasks**
 
-* [ ] Implement heading stack during scan.
-* [ ] Unit tests for nested headings.
+- [ ] Implement heading stack during scan.
+- [ ] Unit tests for nested headings.
 
 ---
 
@@ -205,13 +205,13 @@ Aggregate per-file results into a global task map with stable UIDs. Implement a 
 
 **Acceptance Criteria**
 
-* [ ] Full workspace scan builds task graph.
-* [ ] Edits update the graph within 300ms; unchanged files skipped via hashing.
+- [ ] Full workspace scan builds task graph.
+- [ ] Edits update the graph within 300ms; unchanged files skipped via hashing.
 
 **Tasks**
 
-* [ ] Global store; hashing; debounce.
-* [ ] Baseline performance fixtures.
+- [ ] Global store; hashing; debounce.
+- [ ] Baseline performance fixtures.
 
 ---
 
@@ -228,13 +228,13 @@ Compute each task’s effective parent using precedence: inline > heading > YAML
 
 **Acceptance Criteria**
 
-* [ ] Matrix tests covering all precedence combinations pass.
-* [ ] Output includes `effectiveParent` for every task.
+- [ ] Matrix tests covering all precedence combinations pass.
+- [ ] Output includes `effectiveParent` for every task.
 
 **Tasks**
 
-* [ ] Implement resolver.
-* [ ] Golden tests.
+- [ ] Implement resolver.
+- [ ] Golden tests.
 
 ---
 
@@ -249,13 +249,13 @@ Determine same-file physical parent by indentation and detect cycles when mixing
 
 **Acceptance Criteria**
 
-* [ ] Physical parents computed for all tasks.
-* [ ] Cycles detected and flagged.
+- [ ] Physical parents computed for all tasks.
+- [ ] Cycles detected and flagged.
 
 **Tasks**
 
-* [ ] Indent-based tree builder.
-* [ ] Cycle detection util.
+- [ ] Indent-based tree builder.
+- [ ] Cycle detection util.
 
 ---
 
@@ -270,13 +270,13 @@ Surface unresolved pointers, duplicate `^id`, cycles, malformed markers in VS Co
 
 **Acceptance Criteria**
 
-* [ ] Diagnostics appear with precise ranges.
-* [ ] Quick fixes: create missing `^id`, repair pointer syntax.
+- [ ] Diagnostics appear with precise ranges.
+- [ ] Quick fixes: create missing `^id`, repair pointer syntax.
 
 **Tasks**
 
-* [ ] VS Code diagnostics + code actions.
-* [ ] Tests.
+- [ ] VS Code diagnostics + code actions.
+- [ ] Tests.
 
 ---
 
@@ -293,12 +293,12 @@ Render columns per depth with horizontal virtualization and a responsive layout.
 
 **Acceptance Criteria**
 
-* [ ] Only visible columns render.
-* [ ] Layout handles "tens of columns" smoothly.
+- [ ] Only visible columns render.
+- [ ] Layout handles "tens of columns" smoothly.
 
 **Tasks**
 
-* [ ] Virtual column renderer + cache.
+- [ ] Virtual column renderer + cache.
 
 ---
 
@@ -313,13 +313,13 @@ Each column scrolls independently with a windowed list and sticky header that sh
 
 **Acceptance Criteria**
 
-* [ ] Smooth scroll with large columns.
-* [ ] Scroll positions persist per column.
+- [ ] Smooth scroll with large columns.
+- [ ] Scroll positions persist per column.
 
 **Tasks**
 
-* [ ] Windowed list, row measurement cache.
-* [ ] Column state store.
+- [ ] Windowed list, row measurement cache.
+- [ ] Column state store.
 
 ---
 
@@ -334,13 +334,13 @@ Show breadcrumb of selected ancestors; clicking a crumb focuses that column. Add
 
 **Acceptance Criteria**
 
-* [ ] Breadcrumb updates with selection.
-* [ ] Reveal opens file at correct range.
+- [ ] Breadcrumb updates with selection.
+- [ ] Reveal opens file at correct range.
 
 **Tasks**
 
-* [ ] Breadcrumb component.
-* [ ] Reveal command wiring.
+- [ ] Breadcrumb component.
+- [ ] Reveal command wiring.
 
 ---
 
@@ -357,12 +357,12 @@ Implement checkbox toggle and inline rename; changes applied via single `Workspa
 
 **Acceptance Criteria**
 
-* [ ] Toggle flips `[ ]` ↔ `[x]` without touching text.
-* [ ] Rename preserves bullets, spacing, `^id`, and pointers.
+- [ ] Toggle flips `[ ]` ↔ `[x]` without touching text.
+- [ ] Rename preserves bullets, spacing, `^id`, and pointers.
 
 **Tasks**
 
-* [ ] Range-safe replace helpers.
+- [ ] Range-safe replace helpers.
 
 ---
 
@@ -377,12 +377,12 @@ Add new sibling/child lines respecting indent policy; delete node + children as 
 
 **Acceptance Criteria**
 
-* [ ] New tasks appear at correct position/indent.
-* [ ] Delete removes contiguous subtree text.
+- [ ] New tasks appear at correct position/indent.
+- [ ] Delete removes contiguous subtree text.
 
 **Tasks**
 
-* [ ] Subtree range calculator.
+- [ ] Subtree range calculator.
 
 ---
 
@@ -397,11 +397,11 @@ Utility to batch text edits bottom-up by offset, set undo labels, and apply atom
 
 **Acceptance Criteria**
 
-* [ ] Multi-file edits apply in one step with readable undo label.
+- [ ] Multi-file edits apply in one step with readable undo label.
 
 **Tasks**
 
-* [ ] Orchestrator + tests.
+- [ ] Orchestrator + tests.
 
 ---
 
@@ -418,12 +418,12 @@ Enable drag/drop reordering; treat a node and its children as a subtree block.
 
 **Acceptance Criteria**
 
-* [ ] Before/after drop zones; insertion indicator.
-* [ ] Children remain attached; formatting preserved.
+- [ ] Before/after drop zones; insertion indicator.
+- [ ] Children remain attached; formatting preserved.
 
 **Tasks**
 
-* [ ] Drag model; subtree slicer.
+- [ ] Drag model; subtree slicer.
 
 ---
 
@@ -438,8 +438,8 @@ Tab/Shift+Tab changes depth; Alt+↑/↓ reorders among siblings.
 
 **Acceptance Criteria**
 
-* [ ] Indent/outdent updates physical parent.
-* [ ] Keyboard operations mirror drag behavior.
+- [ ] Indent/outdent updates physical parent.
+- [ ] Keyboard operations mirror drag behavior.
 
 ---
 
@@ -454,8 +454,8 @@ Auto-scroll columns/horizontal strip during drag; block dropping into descendant
 
 **Acceptance Criteria**
 
-* [ ] Autoscroll triggers near edges.
-* [ ] Descendant drop blocked with toast.
+- [ ] Autoscroll triggers near edges.
+- [ ] Descendant drop blocked with toast.
 
 ---
 
@@ -472,12 +472,12 @@ On drop to a parent in another file, ensure the target has a `^id` (create if ne
 
 **Acceptance Criteria**
 
-* [ ] No text move between files.
-* [ ] Single undo step; tree updates instantly.
+- [ ] No text move between files.
+- [ ] Single undo step; tree updates instantly.
 
 **Tasks**
 
-* [ ] Pointer writer; `^id` creator.
+- [ ] Pointer writer; `^id` creator.
 
 ---
 
@@ -492,8 +492,8 @@ Batch reparent selected tasks across files in one `WorkspaceEdit`.
 
 **Acceptance Criteria**
 
-* [ ] Relative order preserved.
-* [ ] One undo entry.
+- [ ] Relative order preserved.
+- [ ] One undo entry.
 
 ---
 
@@ -508,7 +508,7 @@ Rewrite heading-based pointers to `#^id` targets; attach `^id` to heading when f
 
 **Acceptance Criteria**
 
-* [ ] All new pointers use `#^id` form.
+- [ ] All new pointers use `#^id` form.
 
 ---
 
@@ -525,7 +525,7 @@ Add a single heading-level pointer immediately after a heading to set a section 
 
 **Acceptance Criteria**
 
-* [ ] Tasks under the section inherit unless overridden.
+- [ ] Tasks under the section inherit unless overridden.
 
 ---
 
@@ -540,7 +540,7 @@ Set file-level default `parent:` in frontmatter; used when no heading/inline poi
 
 **Acceptance Criteria**
 
-* [ ] YAML default applied to tasks outside section defaults.
+- [ ] YAML default applied to tasks outside section defaults.
 
 ---
 
@@ -555,7 +555,7 @@ Detect heading text/anchor changes and rewrite affected pointers to canonical `#
 
 **Acceptance Criteria**
 
-* [ ] No broken pointers after rename.
+- [ ] No broken pointers after rename.
 
 ---
 
@@ -572,7 +572,7 @@ If an inline pointer targets a parent in the same file, move the subtree under t
 
 **Acceptance Criteria**
 
-* [ ] Subtree moved; inline pointer removed; formatting preserved.
+- [ ] Subtree moved; inline pointer removed; formatting preserved.
 
 ---
 
@@ -587,7 +587,7 @@ For ≥2 consecutive tasks under a heading sharing the same parent, insert a sin
 
 **Acceptance Criteria**
 
-* [ ] One heading marker replaces multiple identical inlines.
+- [ ] One heading marker replaces multiple identical inlines.
 
 ---
 
@@ -602,7 +602,7 @@ If all top-level tasks resolve to the same parent, set YAML `parent:` and drop r
 
 **Acceptance Criteria**
 
-* [ ] YAML default present; duplicates removed; idempotent.
+- [ ] YAML default present; duplicates removed; idempotent.
 
 ---
 
@@ -617,8 +617,8 @@ Preview compaction changes via VS Code diff, then apply as a single edit. Add go
 
 **Acceptance Criteria**
 
-* [ ] Diff preview works per file.
-* [ ] Re-running compactor yields no further changes.
+- [ ] Diff preview works per file.
+- [ ] Re-running compactor yields no further changes.
 
 ---
 
@@ -635,7 +635,7 @@ Enable ctrl/cmd-click selection of multiple tasks across columns; shift-click fo
 
 **Acceptance Criteria**
 
-* [ ] Selection state persists across scroll/column changes.
+- [ ] Selection state persists across scroll/column changes.
 
 ---
 
@@ -650,7 +650,7 @@ Apply operations to selected tasks in a single `WorkspaceEdit`.
 
 **Acceptance Criteria**
 
-* [ ] Bulk toggle/reparent works; relative order preserved.
+- [ ] Bulk toggle/reparent works; relative order preserved.
 
 ---
 
@@ -665,7 +665,7 @@ Detect illegal drops (into descendant) and show a toast explaining why.
 
 **Acceptance Criteria**
 
-* [ ] Illegal operations blocked with clear messaging.
+- [ ] Illegal operations blocked with clear messaging.
 
 ---
 
@@ -682,7 +682,7 @@ Offload parsing and compaction to a worker to keep the extension host responsive
 
 **Acceptance Criteria**
 
-* [ ] No UI jank during large scans/compactions.
+- [ ] No UI jank during large scans/compactions.
 
 ---
 
@@ -697,7 +697,7 @@ Cache measured row heights; restore per-column scroll position on navigation/ref
 
 **Acceptance Criteria**
 
-* [ ] Smooth scrolling with 10k+ tasks.
+- [ ] Smooth scrolling with 10k+ tasks.
 
 ---
 
@@ -712,7 +712,7 @@ Persist and load named views stored as JSON in workspace.
 
 **Acceptance Criteria**
 
-* [ ] Create, switch, delete views.
+- [ ] Create, switch, delete views.
 
 ---
 
@@ -727,8 +727,8 @@ Expose settings (indent width, pointer style, debounce, compactor mode). Audit A
 
 **Acceptance Criteria**
 
-* [ ] All settings configurable.
-* [ ] Passes high-contrast & screen reader checks.
+- [ ] All settings configurable.
+- [ ] Passes high-contrast & screen reader checks.
 
 ---
 
@@ -745,8 +745,8 @@ Document concepts, pointer conventions, section scope, compactor rules, shortcut
 
 **Acceptance Criteria**
 
-* [ ] README complete with screenshots/gifs.
-* [ ] `/docs/conventions.md` published.
+- [ ] README complete with screenshots/gifs.
+- [ ] `/docs/conventions.md` published.
 
 ---
 
@@ -761,7 +761,7 @@ Common issues: unresolved pointers, duplicate IDs, cycles; remedies and tips.
 
 **Acceptance Criteria**
 
-* [ ] Users can resolve issues following the guide.
+- [ ] Users can resolve issues following the guide.
 
 ---
 
@@ -776,8 +776,8 @@ Run E2E tests, bump version, generate changelog, and publish to Marketplace.
 
 **Acceptance Criteria**
 
-* [ ] All E2E scenarios pass (toggle, drag, cross-file reparent, compact).
-* [ ] Extension published with release notes.
+- [ ] All E2E scenarios pass (toggle, drag, cross-file reparent, compact).
+- [ ] Extension published with release notes.
 
 ---
 
@@ -794,5 +794,5 @@ Create milestones M0–M11 and the label set suggested above.
 
 **Acceptance Criteria**
 
-* [ ] Milestones present with due dates.
-* [ ] Labels created with colors.
+- [ ] Milestones present with due dates.
+- [ ] Labels created with colors.
