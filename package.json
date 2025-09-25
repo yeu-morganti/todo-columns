@@ -4,6 +4,17 @@
   "description": "Render Markdown todos in columns inside VS Code.",
   "version": "0.0.1",
   "publisher": "foam-labs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/foam-labs/foam-columns.git"
+  },
+  "files": [
+    "out",
+    "media",
+    "README.md",
+    "CHANGELOG.md",
+    "docs"
+  ],
   "engines": {
     "vscode": "^1.84.0"
   },
@@ -35,6 +46,7 @@
     "test": "echo \"No tests yet\"",
     "build": "npm run webview:build && npm run compile",
     "compile:watch": "tsc -watch -p ./",
+    "package:ci": "node ./scripts/package-ci.mjs",
     "webview:build": "vite build --config webview-ui/vite.config.ts",
     "webview:dev": "vite --config webview-ui/vite.config.ts",
     "webview:preview": "vite preview --config webview-ui/vite.config.ts"
