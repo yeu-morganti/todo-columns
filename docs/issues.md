@@ -97,7 +97,7 @@ Set up GitHub Actions to build, run tests, and package the extension.
 **Acceptance Criteria**
 
 - [x] CI builds extension and webview on push/PR.
-- [x] Unit tests run.
+- [ ] Unit tests run.
 - [x] vsce packaging job produces an artifact.
 
 **Tasks**
