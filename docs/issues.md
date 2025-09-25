@@ -75,13 +75,13 @@ Set up a React + Vite webview app with message bridge to extension host.
 
 **Acceptance Criteria**
 
-- [ ] Webview receives initial state from extension and renders it.
-- [ ] Webview can send a ping message and receive a pong.
+- [x] Webview receives initial state from extension and renders it.
+- [x] Webview can send a ping message and receive a pong.
 
 **Tasks**
 
-- [ ] Create Vite React app, integrate with VS Code webview APIs.
-- [ ] Establish typed message contract.
+- [x] Create Vite React app, integrate with VS Code webview APIs.
+- [x] Establish typed message contract.
 
 ---
 
