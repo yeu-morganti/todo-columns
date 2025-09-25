@@ -34,6 +34,7 @@ An individual can hold multiple roles, but each checklist below must still be sa
    - For UI-affecting changes, open the Extension Development Host via F5 and manually smoke-test the Columns view.
 4. **Documentation**
    - Update relevant docs (`README.md`, `docs/requirements.md`, etc.) when behavior changes.
+   - Update `docs/issues.md` checkboxes as soon as acceptance criteria are met.
    - Queue changelog entries under the `Unreleased` heading (see Keep a Changelog section).
 
 ## Conventional Commits

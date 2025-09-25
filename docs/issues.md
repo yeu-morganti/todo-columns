@@ -28,15 +28,15 @@ Track the agreed product charter, functional requirements (FR), non-functional r
 
 **Acceptance Criteria**
 
-- [ ] Charter, FR, NFR, UX sections exist in the repo under `/docs/requirements.md`.
-- [ ] Requirements reflect precedence rules (inline > heading > YAML > indent) and section scope.
-- [ ] Pointers compactor policy is documented.
-- [ ] Editing model (single WorkspaceEdit per action) is documented.
+- [x] Charter, FR, NFR, UX sections exist in the repo under `/docs/requirements.md`.
+- [x] Requirements reflect precedence rules (inline > heading > YAML > indent) and section scope.
+- [x] Pointers compactor policy is documented.
+- [x] Editing model (single WorkspaceEdit per action) is documented.
 
 **Tasks**
 
-- [ ] Create `/docs/requirements.md` from the current plan.
-- [ ] Add link from README.
+- [x] Create `/docs/requirements.md` from the current plan.
+- [x] Add link from README.
 
 ---
 
