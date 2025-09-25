@@ -21,6 +21,7 @@ Early-stage planning for a VS Code extension that presents Markdown todos as col
 - Dev server (webview): `npm run webview:dev`
 - Webview build only: `npm run webview:build`
 - Extension compile only: `npm run compile`
+- Unit tests: `npm test`
 - Package VSIX artifact: `npm run package:ci`
 - Lint: `npm run lint`
 - Format (write): `npm run format`

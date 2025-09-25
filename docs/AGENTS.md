@@ -29,6 +29,7 @@ An individual can hold multiple roles, but each checklist below must still be sa
    - Keep `npm run compile:watch` (extension) and/or `npm run webview:dev` (React) running while coding.
 3. **Validation**
    - Run `npm run check` for lint+format verification.
+   - Run `npm test` to execute the TypeScript unit suite.
    - Run `npm run build` to ensure both extension and webview artifacts compile.
    - For UI-affecting changes, open the Extension Development Host via F5 and manually smoke-test the Columns view.
 4. **Documentation**
@@ -71,7 +72,7 @@ Maintain a `CHANGELOG.md` that follows https://keepachangelog.com/en/1.1.0/:
 Before requesting review:
 
 - [ ] Issue acceptance criteria satisfied and referenced in PR description.
-- [ ] `npm run check` and `npm run build` pass locally; attach outputs or summaries.
+- [ ] `npm run check`, `npm test`, and `npm run build` pass locally; attach outputs or summaries.
 - [ ] Manual dev-host smoke test completed when UI changes occur.
 - [ ] `CHANGELOG.md` updated under `Unreleased`; docs refreshed if behavior changed.
 - [ ] Screenshots or recordings provided for significant UI updates.

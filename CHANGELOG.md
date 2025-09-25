@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - React + Vite webview handshake with a ping/pong round-trip UI and typed message contract.
 - Agents guide documenting contributor roles, workflow, and quality expectations.
 - GitHub Actions pipeline that lints, tests, builds, and packages the extension artifact.
+- MIT License added for distribution compliance.
+- ts-node-based unit test harness covering the nonce generator.
 
 ## [0.0.1] - 2025-09-25
 
