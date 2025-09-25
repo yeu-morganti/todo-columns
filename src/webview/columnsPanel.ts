@@ -1,14 +1,26 @@
 import * as vscode from 'vscode';
+import type { FromExtensionMessage, FromWebviewMessage } from '../shared/messages';
+import { createNonce, getWebviewUri } from './utilities';
+
+const PANEL_VIEW_TYPE = 'foamColumnsView';
+const PANEL_TITLE = 'Columns View';
 
 export class ColumnsPanel {
   private static currentPanel: ColumnsPanel | undefined;
 
-  private constructor(private readonly panel: vscode.WebviewPanel) {
+  private constructor(
+    private readonly panel: vscode.WebviewPanel,
+    private readonly context: vscode.ExtensionContext,
+  ) {
     this.panel.onDidDispose(() => this.dispose());
+    this.panel.webview.onDidReceiveMessage((message: FromWebviewMessage) => {
+      this.handleMessage(message);
+    });
+
     this.update();
   }
 
-  public static render() {
+  public static render(context: vscode.ExtensionContext) {
     const column = vscode.ViewColumn.Beside;
 
     if (ColumnsPanel.currentPanel) {
@@ -18,20 +30,52 @@ export class ColumnsPanel {
     }
 
     const panel = vscode.window.createWebviewPanel(
-      'foamColumnsView',
-      'Columns View',
+      PANEL_VIEW_TYPE,
+      PANEL_TITLE,
       { viewColumn: column, preserveFocus: false },
       {
         enableScripts: true,
         retainContextWhenHidden: false,
+        localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'media')],
       },
     );
 
-    ColumnsPanel.currentPanel = new ColumnsPanel(panel);
+    ColumnsPanel.currentPanel = new ColumnsPanel(panel, context);
   }
 
   private update() {
     this.panel.webview.html = this.getHtml();
+  }
+
+  private postMessage(message: FromExtensionMessage) {
+    void this.panel.webview.postMessage(message);
+  }
+
+  private handleMessage(message: FromWebviewMessage) {
+    switch (message.type) {
+      case 'ready': {
+        this.postMessage({
+          type: 'initialize',
+          payload: {
+            workspaceName: vscode.workspace.name ?? 'Foam Columns Workspace',
+            timestamp: Date.now(),
+          },
+        });
+        break;
+      }
+      case 'ping': {
+        this.postMessage({
+          type: 'pong',
+          payload: {
+            requestId: message.payload.requestId,
+            timestamp: Date.now(),
+          },
+        });
+        break;
+      }
+      default:
+        break;
+    }
   }
 
   private dispose() {
@@ -39,57 +83,34 @@ export class ColumnsPanel {
   }
 
   private getHtml(): string {
-    const csp = [
-      "default-src 'none'",
-      `style-src ${this.panel.webview.cspSource} 'unsafe-inline'`,
-      `img-src ${this.panel.webview.cspSource} https:`,
-      "script-src 'none'",
-    ].join('; ');
+    const webview = this.panel.webview;
+    const nonce = createNonce();
+    const scriptUri = getWebviewUri(webview, this.context.extensionUri, [
+      'media',
+      'assets',
+      'main.js',
+    ]).toString();
+    const styleUri = getWebviewUri(webview, this.context.extensionUri, [
+      'media',
+      'assets',
+      'index.css',
+    ]).toString();
 
     return `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="${csp}" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src ${webview.cspSource} https:; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Foam Columns</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-      }
-      body {
-        font-family: var(--vscode-font-family);
-        color: var(--vscode-foreground);
-        background: var(--vscode-editor-background);
-        margin: 0;
-        padding: 32px;
-        line-height: 1.5;
-      }
-      main {
-        max-width: 560px;
-      }
-      h1 {
-        font-weight: 600;
-        margin-bottom: 16px;
-      }
-      p {
-        margin: 0 0 12px;
-      }
-      code {
-        font-family: var(--vscode-editor-font-family);
-      }
-    </style>
+    <link rel="stylesheet" type="text/css" href="${styleUri}" />
   </head>
   <body>
-    <main>
-      <h1>Foam Columns</h1>
-      <p>The Columns view scaffold is ready.</p>
-      <p>
-        Future iterations will render Markdown todos in horizontal columns. For now,
-        use the <code>Foam Columns: Open Columns View</code> command to verify
-        activation and wiring.
-      </p>
-    </main>
+    <div id="root"></div>
+    <script type="module" nonce="${nonce}" src="${scriptUri}"></script>
   </body>
 </html>`;
   }

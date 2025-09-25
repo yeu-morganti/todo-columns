@@ -5,7 +5,7 @@ export function activate(context: vscode.ExtensionContext) {
   const openColumnsCommand = vscode.commands.registerCommand(
     'foamColumns.openColumnsView',
     () => {
-      ColumnsPanel.render();
+      ColumnsPanel.render(context);
     },
   );
 
