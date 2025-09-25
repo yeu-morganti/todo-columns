@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import type { FromExtensionMessage, FromWebviewMessage } from '../shared/messages';
-import { createNonce, getWebviewUri } from './utilities';
+import { createNonce } from '../shared/random';
+import { getWebviewUri } from './utilities';
 
 const PANEL_VIEW_TYPE = 'foamColumnsView';
 const PANEL_TITLE = 'Columns View';
