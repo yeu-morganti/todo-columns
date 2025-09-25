@@ -96,14 +96,14 @@ Set up GitHub Actions to build, run tests, and package the extension.
 
 **Acceptance Criteria**
 
-- [ ] CI builds extension and webview on push/PR.
-- [ ] Unit tests run.
-- [ ] vsce packaging job produces an artifact.
+- [x] CI builds extension and webview on push/PR.
+- [x] Unit tests run.
+- [x] vsce packaging job produces an artifact.
 
 **Tasks**
 
-- [ ] GH Actions workflow files.
-- [ ] Cache node_modules, artifact upload.
+- [x] GH Actions workflow files.
+- [x] Cache node_modules, artifact upload.
 
 ---
 

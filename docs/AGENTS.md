@@ -80,7 +80,7 @@ Before release:
 
 - [ ] Changelog section finalized and dated.
 - [ ] `package.json` version bumped per SemVer, and `package-lock.json` regenerated (`npm install`).
-- [ ] `vsce package` (or CI equivalent) succeeds and artifact uploaded/attached.
+- [ ] `npm run package:ci` (or CI equivalent) succeeds and artifact uploaded/attached.
 - [ ] Release notes drafted (reuse changelog entries) and distribution steps confirmed.
 
 ## Communication Norms
