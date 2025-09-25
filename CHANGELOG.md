@@ -7,11 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 ### Added
-- Placeholder section for upcoming work. Move entries here as features land.
+- React + Vite webview handshake with a ping/pong round-trip UI and typed message contract.
+- Agents guide documenting contributor roles, workflow, and quality expectations.
 
 ## [0.0.1] - 2025-09-25
 ### Added
 - Initial VS Code extension scaffold with the `Foam Columns: Open Columns View` command.
-- React + Vite webview handshake supporting ping/pong messaging.
 - Linting (`npm run check`) and build (`npm run build`) tooling configuration.
-

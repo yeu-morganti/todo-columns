@@ -25,6 +25,7 @@ An individual can hold multiple roles, but each checklist below must still be sa
 2. **Implementation**
    - Create a feature branch named after the issue slug (`feature/parser-scan-skip`, etc.).
    - Make focused commits that align with Conventional Commits (see below).
+   - Update `CHANGELOG.md` under `Unreleased` the moment a user-facing or release-note-worthy change lands, in the same commit/PR as the implementation.
    - Keep `npm run compile:watch` (extension) and/or `npm run webview:dev` (React) running while coding.
 3. **Validation**
    - Run `npm run check` for lint+format verification.
@@ -72,7 +73,7 @@ Before requesting review:
 - [ ] Issue acceptance criteria satisfied and referenced in PR description.
 - [ ] `npm run check` and `npm run build` pass locally; attach outputs or summaries.
 - [ ] Manual dev-host smoke test completed when UI changes occur.
-- [ ] Docs and/or changelog updated if behavior changed.
+- [ ] `CHANGELOG.md` updated under `Unreleased`; docs refreshed if behavior changed.
 - [ ] Screenshots or recordings provided for significant UI updates.
 
 Before release:
@@ -93,4 +94,3 @@ Before release:
 - Conventional Commits — https://www.conventionalcommits.org/en/v1.0.0/
 - Keep a Changelog — https://keepachangelog.com/en/1.1.0/
 - Semantic Versioning — https://semver.org/
-
