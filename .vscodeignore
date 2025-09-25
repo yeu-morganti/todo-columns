@@ -1,6 +1,7 @@
 .vscode/**
 .vscode-test/**
 src/**
+webview-ui/**
 .gitignore
 .eslintrc.json
 .prettierrc
@@ -9,3 +10,5 @@ src/**
 **/*.ts
 **/*.map
 tsconfig.json
+webview-ui/tsconfig.json
+webview-ui/vite.config.ts
